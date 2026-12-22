@@ -1,0 +1,59 @@
+#field-selection {
+  --section-entry: var(--join-blue-lavender);
+  --section-exit: var(--join-navy);
+  --section-out-fade: var(--section-space);
+  --section-light: 87%;
+  --section-wash: var(--soft-mint);
+  --section-base: var(--soft-lavender);
+  --flow-color: var(--lavender);
+  --facet-color: var(--mint);
+}
+
+#field-selection .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+#field-selection .video-card {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid color-mix(in srgb, var(--lavender) 37%, var(--surface));
+  border-radius: clamp(.9rem, 2vw, 1.4rem);
+  background: linear-gradient(155deg, var(--soft-lavender), var(--main-background) 57%, var(--soft-mint));
+  box-shadow: var(--surface-shadow);
+}
+
+#field-selection .video-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--soft-lavender);
+}
+
+#field-selection .video-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(.65rem, 1.3vw, 1.15rem);
+}
+
+#field-selection .episode-number { font-weight: 750; color: var(--accent-ink); font-size: .82rem; }
+#field-selection .video-copy h3 { margin: .3rem 0 .7rem; font-size: clamp(.96rem, 1.45vw, 1.2rem); line-height: 1.4; }
+#field-selection .video-status { margin-block: auto .35rem; font-size: .78rem; color: var(--secondary); }
+#field-selection .video-copy .button { padding-inline: .55rem; min-block-size: 2.75rem; font-size: .8rem; }
+#field-selection .video-copy a.button { margin-block-start: auto; }
+#field-selection .video-copy button:disabled {
+  color: var(--secondary);
+  background: var(--soft-lavender);
+  cursor: default;
+  transform: none;
+}
+
+@media (max-width: 22rem) {
+  #field-selection .video-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 60rem) {
+  #field-selection .video-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

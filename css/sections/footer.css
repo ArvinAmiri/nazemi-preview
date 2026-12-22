@@ -1,0 +1,69 @@
+.site-footer {
+  --footer-base: var(--navy);
+  padding-block-end: calc(var(--space-2) + var(--dock-clearance));
+  color: var(--contact-muted);
+  background: var(--footer-base);
+}
+
+:root[data-theme="dark"] .site-footer { --footer-base: var(--main-background); }
+
+.site-footer .footer-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block-start: 1.25rem;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.site-footer .footer-inner::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--light) 48%, transparent), color-mix(in srgb, var(--lavender) 37%, transparent), transparent);
+  content: "";
+}
+
+.site-footer p {
+  font-size: .9rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.site-footer .footer-top {
+  display: grid;
+  place-items: center;
+  inline-size: 2.9rem;
+  block-size: 2.9rem;
+  border: 1px solid rgb(215 229 255 / .29);
+  border-radius: var(--radius-pill);
+  color: var(--contact-ink);
+  background: linear-gradient(145deg, rgb(174 198 255 / .17), transparent), var(--footer-base);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 6px 16px rgb(0 0 0 / .20);
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.site-footer .footer-top .icon {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  transform: rotate(90deg);
+}
+
+.site-footer .footer-top:is(:hover, :focus-visible) {
+  border-color: var(--contact-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .19), 0 8px 18px rgb(0 0 0 / .30);
+}
+
+.site-footer .footer-top:focus-visible { outline-color: var(--white); }
+.site-footer .footer-top:active { transform: translateY(1px); }
+
+@media (min-width: 60rem) {
+  .site-footer { padding-block-end: max(var(--space-4), env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .footer-top { transition: none; }
+  .site-footer .footer-top:active { transform: none; }
+}

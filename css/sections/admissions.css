@@ -1,0 +1,158 @@
+#hospital {
+  --section-entry: var(--join-mint-ice);
+  --section-exit: var(--ice);
+  --section-wash: var(--soft-mint);
+  --section-base: var(--ice);
+  --flow-color: var(--mint);
+}
+
+#engineering {
+  --section-entry: var(--ice);
+  --section-exit: var(--join-blue-lavender);
+  --section-light: 84%;
+  --section-wash: var(--soft);
+  --section-base: var(--main-background);
+  --flow-color: var(--pastel);
+  --flow-top: -12rem;
+}
+
+:is(#hospital, #engineering) .admission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+#hospital .admission-card {
+  --admission-brand: #159576;
+  --admission-accent: var(--mint);
+  --admission-tint: #d3f2e6;
+  --admission-base: #f5fffa;
+  --admission-title: #173c36;
+  --admission-field: #14634f;
+  --admission-muted: #405e55;
+  --admission-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 12h8m-4-4v8'/%3E%3C/svg%3E");
+  --admission-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 15h18l5-4 4 4h6l6-12 5 18 5-9 4 3h13m10-4h10m-5-5v10'/%3E%3C/svg%3E");
+}
+
+#hospital .admission-card:nth-child(even) {
+  --admission-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5c12 0 14 14 26 14S42 5 54 5M2 19C14 19 16 5 28 5s14 14 26 14M8 7v10m20-12v14M48 7v10m19-8 9 5 9-6m-9 6v8'/%3E%3Ccircle cx='67' cy='9' r='2' fill='black'/%3E%3Ccircle cx='85' cy='8' r='2' fill='black'/%3E%3C/svg%3E");
+}
+
+#engineering .admission-card {
+  --admission-brand: #b77d23;
+  --admission-accent: #e5b45c;
+  --admission-tint: #f7e5c5;
+  --admission-base: #fffcf6;
+  --admission-title: #50391a;
+  --admission-field: #7a501b;
+  --admission-muted: #635541;
+  --admission-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 7v10h10L8 7Zm3 6v1h1.5'/%3E%3C/svg%3E");
+  --admission-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath opacity='.7' d='M2 4h84M2 12h84M2 20h84M10 2v20M22 2v20M34 2v20M46 2v20M58 2v20M70 2v20M82 2v20'/%3E%3Cpath stroke-width='1.65' d='M10 4v16h24L10 4Zm6 8v4h7m30 4 13-16 13 16Z'/%3E%3C/svg%3E");
+}
+
+#engineering .admission-card:nth-child(even) {
+  --admission-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 24' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h27m-23-4 16-10m-16-2v18M27 3v18m18-8 13-9 13 9-13 9-13-9Zm13-9v18m-13-9h26M86 5h-9l5 7-5 7h9'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] #hospital .admission-card {
+  --admission-brand: #63cdb0;
+  --admission-tint: #193832;
+  --admission-base: #101f2a;
+  --admission-title: #e8f7f1;
+  --admission-field: #a4e7d0;
+  --admission-muted: #b9d1cc;
+}
+
+:root[data-theme="dark"] #engineering .admission-card {
+  --admission-brand: #d9ac64;
+  --admission-tint: #392e24;
+  --admission-base: #211f2a;
+  --admission-title: #fff3da;
+  --admission-field: #efcb94;
+  --admission-muted: #dacbb7;
+}
+
+:is(#hospital, #engineering) .admission-card {
+  --admission-inset: clamp(.58rem, 1.4vw, 1.15rem);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  min-block-size: 7rem;
+  padding: .72rem var(--admission-inset);
+  border: 1px solid color-mix(in srgb, var(--admission-brand) 34%, var(--admission-tint));
+  border-radius: clamp(.9rem, 2vw, 1.4rem);
+  color: var(--admission-title);
+  background:
+    radial-gradient(ellipse at 2% 110%, var(--admission-tint), transparent 68%),
+    linear-gradient(155deg, var(--admission-base), color-mix(in srgb, var(--admission-tint) 38%, var(--admission-base)));
+  box-shadow: inset 0 1px 0 var(--rim-highlight), var(--surface-shadow);
+  overflow-wrap: anywhere;
+  transition: border-color var(--fast) var(--ease);
+}
+
+:is(#hospital, #engineering) .admission-card h3 {
+  margin: 0 0 .2rem;
+  font-size: clamp(.94rem, 1.5vw, 1.12rem);
+  line-height: 1.38;
+}
+
+:is(#hospital, #engineering) .admission-card p { color: var(--admission-field); font-size: .92rem; }
+:is(#hospital, #engineering) .admission-card .admission-university { color: var(--admission-muted); font-size: .88rem; line-height: 1.4; }
+:is(#hospital, #engineering) .admission-card:focus-visible { outline-color: var(--admission-field); }
+
+@supports (mask-image: none) {
+  :is(#hospital, #engineering) .admission-card h3 { padding-inline-end: 1.45rem; }
+
+  :is(#hospital, #engineering) .admission-card::before {
+    position: absolute;
+    inset-block-start: .72rem;
+    inset-inline-end: var(--admission-inset);
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    background: var(--admission-brand);
+    mask: var(--admission-icon) center / contain no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+
+  /* The final grid row keeps the pattern in the space below the text. */
+  :is(#hospital, #engineering) .admission-card::after {
+    place-self: end end;
+    inline-size: min(60%, 5.5rem);
+    block-size: 100%;
+    max-block-size: 1.45rem;
+    background: var(--admission-title);
+    mask: var(--admission-pattern) left bottom / contain no-repeat;
+    opacity: .08;
+    pointer-events: none;
+    content: "";
+  }
+}
+
+@media (hover: hover) {
+  :is(#hospital, #engineering) .admission-card:hover {
+    border-color: color-mix(in srgb, var(--admission-brand) 68%, var(--admission-accent));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#hospital, #engineering) .admission-card { transition: none; }
+}
+
+@media (min-width: 42rem) {
+  :is(#hospital, #engineering) .admission-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 60rem) {
+  :is(#hospital, #engineering) .admission-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  #engineering .section-inner { position: relative; }
+  #engineering .section-inner::before {
+    content: "";
+    position: absolute;
+    inset: .4rem auto auto var(--gutter);
+    width: clamp(5rem, 11vw, 9rem);
+    aspect-ratio: 1.65;
+    border: 1px solid color-mix(in srgb, var(--amber) 53%, var(--surface));
+    border-radius: .2rem;
+    transform: skew(-25deg);
+    background: linear-gradient(150deg, transparent 49%, color-mix(in srgb, var(--amber) 52%, var(--surface)) 50%, transparent 51%);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,34 @@
+#teachers {
+  --section-entry: var(--soft-lavender);
+  --section-exit: var(--join-mint-ice);
+  --section-wash: var(--soft-lavender);
+  --section-base: var(--ice);
+  --flow-color: var(--lavender);
+  --flow-top: -10rem;
+}
+
+#teachers .teacher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+#teachers .teacher-card {
+  overflow: clip;
+  border: 1px solid color-mix(in srgb, var(--lavender) 32%, var(--surface));
+  border-radius: clamp(.85rem, 2vw, 1.45rem);
+  background: var(--ice);
+  box-shadow: var(--surface-shadow);
+}
+
+#teachers .teacher-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+@media (min-width: 40rem) {
+  #teachers .teacher-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 60rem) {
+  #teachers .teacher-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

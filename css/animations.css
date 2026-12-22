@@ -1,0 +1,98 @@
+html { scroll-behavior: smooth; }
+
+html.theme-ready {
+  transition: --main-background var(--theme-duration) ease, --surface var(--theme-duration) ease;
+}
+
+.theme-ready .theme-switch::after {
+  transition: transform var(--theme-duration) var(--ease);
+}
+
+.theme-ready .theme-switch {
+  transition: border-color var(--theme-duration) ease, background-color var(--theme-duration) ease;
+}
+
+.glass, .button, .dock :is(a, button), .desktop-nav .nav-item, .sheet-close {
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.desktop-nav.is-changing-section .nav-indicator {
+  transition: transform var(--standard) var(--ease), inline-size var(--standard) var(--ease);
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-services li, #teachers .teacher-card {
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover { transform: translateY(-2px); }
+  .button-primary:hover { box-shadow: var(--button-shadow), 0 0 0 3px var(--soft); }
+  .button-secondary:hover, .sheet-close:hover { background-color: var(--surface); }
+  .desktop-nav .nav-item:hover, .dock button:not([aria-current]):hover { background-color: var(--soft); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(#gold-plan, #sapphire-plan) .plan-services li:hover, #teachers .teacher-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--surface-shadow);
+  }
+}
+
+.button:not(:disabled):active, .dock button:active, .sheet-close:active { transform: scale(.975); }
+
+@supports selector(::details-content) {
+  .nav-dropdown::details-content {
+    transition: content-visibility var(--fast) allow-discrete;
+  }
+
+  .nav-dropdown-links {
+    opacity: 0;
+    translate: 0 -.2rem;
+    transition: opacity var(--fast) var(--ease), translate var(--fast) var(--ease);
+  }
+
+  .nav-dropdown[open] .nav-dropdown-links { opacity: 1; translate: 0 0; }
+  .nav-dropdown:not([open]) .nav-dropdown-links { pointer-events: none; }
+}
+
+.hero-copy { --reveal-opacity: .88; }
+.content-section .section-title {
+  --reveal-opacity: .94;
+  --reveal-distance: .25rem;
+  --reveal-time: var(--standard);
+}
+.fluid-enter { animation: fluid-reveal var(--reveal-time, var(--reveal)) var(--ease) both; }
+@keyframes fluid-reveal {
+  from { opacity: var(--reveal-opacity, 0); transform: translateY(var(--reveal-distance, .65rem)); }
+  to { opacity: 1; transform: none; }
+}
+
+.sheet {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition: opacity var(--standard) var(--ease), transform var(--standard) var(--ease),
+    display var(--standard) allow-discrete, overlay var(--standard) allow-discrete;
+}
+
+.sheet[open] { opacity: 1; transform: none; }
+.sheet::backdrop {
+  opacity: 0;
+  transition: opacity var(--standard) var(--ease), display var(--standard) allow-discrete,
+    overlay var(--standard) allow-discrete;
+}
+.sheet[open]::backdrop { opacity: 1; }
+
+@starting-style {
+  .sheet[open] { opacity: 0; transform: translateY(1.1rem); }
+  .sheet[open]::backdrop { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, .sheet::backdrop {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .nav-dropdown::details-content { transition-duration: 0s !important; }
+}

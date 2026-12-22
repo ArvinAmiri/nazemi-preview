@@ -1,0 +1,169 @@
+:is(#gold-plan, #sapphire-plan) .plan-layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.3rem, 5vw, 5rem);
+}
+
+#gold-plan {
+  --service-tint: var(--soft-amber);
+  --service-accent: var(--amber);
+  --section-entry: var(--join-champagne);
+  --section-exit: var(--join-amber-lavender);
+  --section-light: 12%;
+  --section-wash: var(--soft-amber);
+  --section-base: color-mix(in srgb, var(--soft-amber) 24%, var(--surface));
+  --flow-color: var(--amber);
+  --flow-top: -11rem;
+}
+
+#sapphire-plan {
+  --service-tint: color-mix(in srgb, var(--turquoise) 30%, var(--ice));
+  --service-accent: var(--cobalt);
+  --section-entry: var(--join-amber-lavender);
+  --section-exit: var(--soft-lavender);
+  --section-light: 90%;
+  --section-wash: var(--soft-lavender);
+  --section-base: var(--ice);
+  --flow-color: var(--light);
+  --flow-top: -11rem;
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-services {
+  display: grid;
+  gap: .65rem;
+  padding: 0;
+  margin: var(--space-4) 0;
+  list-style: none;
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-services li {
+  padding: .8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--service-accent) 25%, var(--surface));
+  border-radius: 1.05rem;
+  background:
+    radial-gradient(ellipse at 12% 0%, var(--highlight), transparent 68%),
+    linear-gradient(145deg, var(--service-tint), var(--ice) 31%, var(--surface) 74%);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 .4rem 1rem var(--recess-shadow);
+}
+
+#gold-plan .plan-services li {
+  background: linear-gradient(145deg, var(--service-tint), var(--surface) 72%);
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-services h3 {
+  margin: 0 0 .25rem;
+  font-size: 1.05rem;
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-services p {
+  color: var(--secondary);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-actions .button { flex: 1 1 12rem; }
+
+:is(#gold-plan, #sapphire-plan) .plan-visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(11rem, 30vw, 25rem);
+  overflow: clip;
+  border-radius: calc(var(--radius-card) * 1.35);
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-visual::before {
+  content: "";
+  position: absolute;
+  inline-size: 88%;
+  aspect-ratio: 2;
+  border: 1px solid var(--glass-rim);
+  border-radius: 50%;
+  transform: rotate(-23deg);
+  box-shadow: inset 0 0 2rem var(--reflection);
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 17% 12%;
+  block-size: 21%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--recess-shadow), transparent 70%);
+  filter: blur(.45rem);
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-visual:has(.plan-mascot) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:is(#gold-plan, #sapphire-plan) .plan-mascot {
+  position: relative;
+  display: block;
+  inline-size: min(91%, 25rem);
+  block-size: clamp(11rem, 29vw, 23rem);
+  object-fit: contain;
+}
+
+#gold-plan .gold-visual {
+  background:
+    radial-gradient(ellipse at 29% 14%, var(--surface), transparent 52%),
+    linear-gradient(150deg, var(--soft-amber), color-mix(in srgb, var(--amber) 24%, var(--soft-amber)) 69%, var(--main-background));
+}
+
+#gold-plan .gold-object {
+  position: relative;
+  width: min(46%, 13rem);
+  aspect-ratio: 1.65;
+  border: 2px solid #fff4c0;
+  border-radius: 16%;
+  background: linear-gradient(125deg, #a87024, var(--amber) 24%, var(--soft-amber) 44%, #deb35e 68%, #b17a2b);
+  box-shadow: .14rem .55rem 0 #976324, .28rem .85rem 0 #b3883e, .18rem 1.25rem 1.6rem #a6712259;
+  transform: rotate(-20deg) skewX(-12deg);
+}
+
+#gold-plan .gold-object::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid #fff6cf;
+  border-radius: 13%;
+  box-shadow: inset .12rem .14rem .45rem #a7764160;
+}
+
+#sapphire-plan .sapphire-visual {
+  background: radial-gradient(ellipse at 22% 12%, var(--surface), var(--soft-lavender) 44%, var(--pastel));
+}
+
+#sapphire-plan .sapphire-object {
+  width: min(53%, 15rem);
+  aspect-ratio: 1.22;
+  transform: rotate(-13deg);
+  clip-path: polygon(20% 6%, 79% 6%, 100% 34%, 50% 100%, 0 34%);
+  background:
+    conic-gradient(from 25deg at 50% 34%, var(--pastel) 0deg 40deg, var(--medium) 40deg 108deg, var(--deep) 108deg 150deg, var(--cobalt) 150deg 205deg, var(--light) 205deg 249deg, var(--medium) 249deg 300deg, var(--soft) 300deg 360deg);
+  box-shadow: inset 0 0 2rem var(--white);
+}
+
+@media (min-width: 37rem) {
+  :is(#gold-plan, #sapphire-plan) .plan-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 50rem) {
+  :is(#gold-plan, #sapphire-plan) .plan-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  #sapphire-plan .plan-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  #sapphire-plan .plan-visual { grid-column: 1; grid-row: 1; }
+  #sapphire-plan .plan-content { grid-column: 2; grid-row: 1; }
+}

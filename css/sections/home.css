@@ -1,0 +1,168 @@
+.hero {
+  --section-entry: transparent;
+  --section-exit: var(--ice);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 68% 45%, var(--surface), transparent 57%),
+    radial-gradient(ellipse at 93% 11%, var(--soft-lavender), transparent 54%),
+    radial-gradient(ellipse at 85% 102%, var(--pastel), transparent 53%),
+    radial-gradient(ellipse at 13% 7%, var(--soft), transparent 55%),
+    var(--main-background);
+}
+
+.hero-ribbon {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  --ribbon-color: var(--pastel);
+  border-radius: 49% 51% 56% 44% / 42% 58% 42% 58%;
+  border: 1px solid var(--glass-rim);
+  background:
+    radial-gradient(ellipse at 36% 20%, var(--highlight), transparent 52%),
+    linear-gradient(148deg, transparent 20%, color-mix(in srgb, var(--ribbon-color) 45%, transparent) 58%, var(--reflection) 84%);
+  box-shadow: inset 0 2px 6px var(--rim-highlight), inset 0 -15px 32px var(--reflection), 0 14px 45px var(--recess-shadow);
+}
+
+.hero-ribbon-top {
+  inline-size: 82%;
+  block-size: 53%;
+  inset: 41% auto auto -42%;
+  transform: rotate(38deg);
+}
+
+.hero-ribbon-bottom {
+  --ribbon-color: var(--lavender);
+  inline-size: 106%;
+  block-size: 40%;
+  inset: auto -46% -14% auto;
+  transform: rotate(-31deg);
+}
+
+:root[data-theme="dark"] .hero-ribbon-bottom {
+  --ribbon-color: color-mix(in srgb, var(--lavender) 28%, var(--soft-lavender));
+}
+
+@media (max-width: 39.999rem) {
+  .hero-ribbon { box-shadow: inset 0 2px 4px var(--rim-highlight); }
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100svh;
+  max-inline-size: var(--layout-width);
+  margin-inline: auto;
+  padding-block-start: calc(max(1.05rem, env(safe-area-inset-top)) + 6.25rem);
+}
+
+.hero-copy { z-index: 1; padding-inline: var(--gutter); text-align: center; }
+.hero h1 {
+  font-size: clamp(2.35rem, 10.1vw, 3.65rem);
+  font-weight: 900;
+  line-height: 1.19;
+  text-wrap: balance;
+}
+.hero h1 span { display: block; color: var(--accent-ink); }
+.hero-copy > p {
+  max-inline-size: 23ch;
+  margin: var(--space-2) auto 0;
+  color: var(--secondary);
+  font-size: clamp(1rem, 4.4vw, 1.2rem);
+  font-weight: 650;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.hero-actions {
+  display: grid;
+  gap: var(--space-1);
+  max-inline-size: 24rem;
+  margin: var(--space-3) auto 0;
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  min-inline-size: 0;
+  min-block-size: var(--dock-clearance);
+  margin-block-start: .45rem;
+}
+
+.hero .student {
+  display: block;
+  inline-size: min(74%, 29rem);
+  block-size: auto;
+  margin-inline-end: 1%;
+  --student-fade: linear-gradient(to bottom, #000 82%, transparent 100%);
+  -webkit-mask-image: var(--student-fade);
+  mask-image: var(--student-fade);
+}
+
+.hero-doodle {
+  position: absolute;
+  inset: 12% 7% auto auto;
+  inline-size: min(33%, 12rem);
+  block-size: auto;
+}
+
+@media (min-width: 40rem) and (max-width: 59.999rem) {
+  .hero-visual { inline-size: min(100%, 41rem); margin-inline: auto; }
+  .hero-actions { grid-template-columns: repeat(2, 1fr); max-inline-size: 30rem; }
+}
+
+@media (min-width: 60rem) {
+  .hero-layout {
+    --hero-header-space: clamp(8.5rem, 12vw, 11rem);
+    --hero-height: max(42rem, 100svh);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    min-block-size: var(--hero-height);
+    padding-block-start: var(--hero-header-space);
+    padding-inline-start: var(--gutter);
+  }
+
+  .hero-copy {
+    align-self: center;
+    padding: 0 0 clamp(2rem, 4vw, 4rem);
+    text-align: start;
+  }
+
+  .hero h1 {
+    font-size: clamp(4.35rem, 7.1vw, 7.65rem);
+    line-height: 1.17;
+    text-wrap: initial;
+  }
+
+  .hero-copy > p {
+    max-inline-size: none;
+    margin: var(--space-4) 0 0;
+    font-size: clamp(1.05rem, 1.85vw, 1.6rem);
+  }
+
+  .hero-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    max-inline-size: 39rem;
+    margin: clamp(1.5rem, 3.4vw, 3rem) 0 0;
+  }
+
+  .hero-actions .button {
+    min-block-size: clamp(3.45rem, 5.2vw, 4.55rem);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+  }
+
+  .hero-visual { margin: 0; }
+  .hero .student {
+    inline-size: min(94%, 47rem, calc((var(--hero-height) - var(--hero-header-space)) * .8));
+    margin: 0;
+    --student-fade: linear-gradient(to bottom, #000 86%, transparent 100%);
+  }
+
+  .hero-doodle { inset: 29% -1% auto auto; inline-size: clamp(6.6rem, 14vw, 13.75rem); }
+  .hero-ribbon-top { inline-size: 77%; block-size: 43%; inset: -10% auto auto -19%; transform: rotate(-31deg); }
+  .hero-ribbon-bottom { inline-size: 93%; block-size: 52%; inset: auto -21% -34% auto; transform: rotate(-19deg); }
+}
